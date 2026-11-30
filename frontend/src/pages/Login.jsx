@@ -1,15 +1,22 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api, saveSession } from '../api'
+import Navbar from '../components/Navbar'
 
 export default function Login() {
-  const [mode, setMode] = useState('login')
+  const [params] = useSearchParams()
+  const [mode, setMode] = useState(params.get('mode') === 'signup' ? 'register' : 'login')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+
+  function switchMode(next) {
+    setMode(next)
+    setError('')
+  }
 
   async function submit(e) {
     e.preventDefault()
@@ -19,7 +26,7 @@ export default function Login() {
       const body = mode === 'login' ? { email, password } : { name, email, password }
       const data = await api(`/api/auth/${mode}`, { method: 'POST', body })
       saveSession(data)
-      navigate('/')
+      navigate('/app')
     } catch (err) {
       setError(err.message)
     } finally {
@@ -28,63 +35,61 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-brand">
-        <h1>Fitly</h1>
-        <p>Know how well your resume fits a job before you apply.</p>
-        <ul>
-          <li>Upload your resume as a PDF</li>
-          <li>Paste any job description</li>
-          <li>See your match score and missing skills</li>
-        </ul>
-      </div>
-
-      <div className="auth-panel">
-        <div className="auth-card">
-          <div className="auth-tabs">
-            <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>
-              Log in
+    <>
+      <Navbar />
+      <main className="f-auth">
+        <div className="f-auth-card">
+          <div className="f-tabs" role="tablist">
+            <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => switchMode('login')}>
+              Sign in
             </button>
-            <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>
+            <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => switchMode('register')}>
               Sign up
             </button>
           </div>
 
-          <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
-          <p className="muted" style={{ marginBottom: 20 }}>
-            {mode === 'login' ? 'Log in to see your matches.' : 'It takes less than a minute.'}
+          <p className="f-auth-intro">
+            {mode === 'login'
+              ? 'Welcome back! Sign in to see your saved resumes and match results.'
+              : 'Create a free account to check your resume against any job.'}
           </p>
 
-          {error && <div className="alert-error">{error}</div>}
+          {error && <div className="f-error" role="alert">{error}</div>}
 
           <form onSubmit={submit}>
             {mode === 'register' && (
-              <div className="field">
-                <label>Name</label>
-                <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
+              <div className="f-field">
+                <label htmlFor="name">Name</label>
+                <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required />
               </div>
             )}
-            <div className="field">
-              <label>Email</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <div className="f-field">
+              <label htmlFor="email">Email</label>
+              <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
-            <div className="field">
-              <label>Password</label>
+            <div className="f-field">
+              <label htmlFor="password">Password</label>
               <input
+                id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 minLength={mode === 'register' ? 8 : undefined}
+                maxLength={72}
                 required
               />
-              {mode === 'register' && <span className="muted">At least 8 characters</span>}
+              {mode === 'register' && <span className="f-hint">At least 8 characters</span>}
             </div>
-            <button className="btn btn-primary" disabled={loading}>
-              {loading ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Sign up'}
+            <button className="f-btn f-btn-block" disabled={loading}>
+              {loading ? 'Please wait...' : mode === 'login' ? 'Sign in' : 'Create account'}
             </button>
           </form>
+
+          <p className="f-auth-foot">
+            By continuing you agree to use Fitly responsibly. Your resumes are visible only to your account.
+          </p>
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   )
 }

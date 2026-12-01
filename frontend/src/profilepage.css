@@ -92,8 +92,44 @@
   font-size: 13px;
 }
 
+/* Fix 4: gap between "All guides" link and the tag beside it */
+.g-back {
+  margin-right: 12px;
+}
+
 @media (max-width: 600px) {
   .d-banner {
     height: 120px;
+  }
+
+  /* Fix 3: smaller, lighter banner buttons so they hide less of the picture */
+  .d-banner-tools {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .d-banner-tools .d-mini {
+    padding: 4px 10px;
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  /* Fix 2: stack photo, name and buttons in a clean column on phones */
+  .d-user.big {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .d-avatar.big {
+    width: 80px;
+    height: 80px;
+    margin-top: -56px;
+    font-size: 32px;
+  }
+
+  .d-top.attached .d-actions {
+    width: 100%;
   }
 }

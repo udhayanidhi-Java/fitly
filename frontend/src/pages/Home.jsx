@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../api'
+import { api, clearSession } from '../api'
 import AppNav from '../components/AppNav'
 import ScoreRing from '../components/ScoreRing'
 import TiltCard from '../components/TiltCard'
@@ -242,6 +242,11 @@ export default function Home() {
     }
   }, [result])
 
+  function handleLogout() {
+    clearSession()
+    navigate('/login')
+  }
+
   function pickFile(f) {
     if (!f) return
     if (!f.name.toLowerCase().endsWith('.pdf')) return setError('Please choose a PDF file.')
@@ -282,7 +287,7 @@ export default function Home() {
 
   return (
     <div className="a-page">
-      <AppNav />
+      <AppNav onLogout={handleLogout} />
       <main className="a-wrap">
         <div className="a-head">
           <h1>Check your resume match</h1>

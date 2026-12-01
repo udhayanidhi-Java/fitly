@@ -26,6 +26,13 @@ public class MatchController {
         return matchService.match(authentication.getName(), request);
     }
 
+    @GetMapping
+    public List<MatchResponse> recent(Authentication authentication) {
+        return matchService.getRecent(authentication.getName()).stream()
+            .map(MatchResponse::from)
+            .toList();
+    }
+
     @GetMapping("/resume/{resumeId}")
     public List<MatchResponse> byResume(Authentication authentication, @PathVariable Long resumeId) {
         return matchService.getByResume(authentication.getName(), resumeId).stream()

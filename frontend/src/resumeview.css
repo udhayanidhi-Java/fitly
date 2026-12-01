@@ -1,0 +1,159 @@
+.r-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+.r-intro h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  margin: 12px 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.r-intro p {
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.r-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.r-paper {
+  background: #fff;
+  color: #111;
+  padding: 22px 34px;
+  font-family: Arial, Calibri, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.r-row:first-child .r-paper {
+  border-radius: 10px 10px 0 0;
+  padding-top: 34px;
+}
+
+.r-row:last-child .r-paper {
+  border-radius: 0 0 10px 10px;
+  padding-bottom: 34px;
+}
+
+.r-name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+}
+
+.r-contact {
+  font-size: 12.5px;
+  color: #333;
+  margin: 0;
+}
+
+.r-heading {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid #111;
+  padding-bottom: 3px;
+  margin: 0 0 10px;
+}
+
+.r-text {
+  margin: 0;
+}
+
+.r-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.r-list li {
+  margin-bottom: 4px;
+}
+
+.r-entry {
+  margin-bottom: 12px;
+}
+
+.r-entry:last-child {
+  margin-bottom: 0;
+}
+
+.r-entry-title {
+  font-weight: 700;
+  margin: 0;
+}
+
+.r-entry-sub {
+  font-size: 12.5px;
+  color: #444;
+  font-style: italic;
+  margin: 0 0 4px;
+}
+
+.r-tip {
+  align-self: start;
+  margin: 12px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.r-tip b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.r-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.r-picker a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.r-picker a.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+@media (max-width: 800px) {
+  .r-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .r-paper {
+    padding: 18px 18px;
+  }
+
+  .r-tip {
+    margin: 0 0 14px;
+  }
+}

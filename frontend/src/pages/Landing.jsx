@@ -63,7 +63,7 @@ const faqs = [
 
 export default function Landing() {
   const loggedIn = Boolean(getToken())
-    const startLink = loggedIn ? '/app' : '/login?mode=signup'
+    const startLink = loggedIn ? '/dashboard' : '/login?mode=signup'
 
   return (
     <>

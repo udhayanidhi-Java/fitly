@@ -26,7 +26,7 @@ export default function Login() {
       const body = mode === 'login' ? { email, password } : { name, email, password }
       const data = await api(`/api/auth/${mode}`, { method: 'POST', body })
       saveSession(data)
-      navigate('/app')
+      navigate('/dashboard')
     } catch (err) {
       setError(err.message)
     } finally {

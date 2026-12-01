@@ -1,0 +1,99 @@
+.d-banner {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(135deg, #1c1c1c, #000);
+}
+
+.d-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.d-banner-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.d-mini {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.d-mini input {
+  display: none;
+}
+
+.d-top.attached {
+  border-radius: 0 0 18px 18px;
+}
+
+.d-user.big {
+  align-items: flex-end;
+}
+
+.d-avatar.big {
+  width: 92px;
+  height: 92px;
+  margin-top: -64px;
+  font-size: 36px;
+  overflow: hidden;
+  border: 4px solid #000;
+}
+
+.d-avatar.big img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.d-photo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.d-text {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14.5px;
+}
+
+.d-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.d-row-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.d-btn.sm {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .d-banner {
+    height: 120px;
+  }
+}

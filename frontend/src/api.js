@@ -40,3 +40,22 @@ export async function api(path, { method = 'GET', body } = {}) {
   }
   return data
 }
+
+// Fetch a file (PDF or image) with the login token. Returns null if not found.
+export async function apiBlob(path) {
+  const token = getToken()
+  const res = await fetch(path, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+
+  if (res.status === 401) {
+    clearSession()
+    const err = new Error('Session expired. Please log in again.')
+    err.status = 401
+    throw err
+  }
+  if (res.status === 404) return null
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    throw new Error(data.error || Object.values(data).join(', ') || 'Something went wrong')
+  }
+  return res.blob()
+}

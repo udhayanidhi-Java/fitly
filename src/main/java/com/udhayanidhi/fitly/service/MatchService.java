@@ -63,4 +63,8 @@ public class MatchService {
             .orElseThrow(() -> new IllegalArgumentException("Resume not found"));
         return matchRepository.findByResumeId(resumeId);
     }
+
+    public List<MatchResult> getRecent(String email) {
+        return matchRepository.findTop20ByResumeUserEmailOrderByCreatedAtDesc(email);
+    }
 }

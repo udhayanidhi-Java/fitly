@@ -1,0 +1,112 @@
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 44px 28px;
+  margin-top: 8px;
+  justify-items: center;
+}
+
+.t-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.t-sheetlink {
+  display: block;
+  width: 100%;
+}
+
+.t-scene {
+  perspective: 1000px;
+  width: 100%;
+}
+
+.t-sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  padding: 7% 8%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #111;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transform: rotateY(-14deg) rotateX(6deg);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.t-scene:hover .t-sheet {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+  box-shadow: 0 40px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.t-pages {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.t-name { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 2px; }
+.t-contact { font-size: 5.5px; color: #555; margin-bottom: 4px; }
+.t-rule { height: 1px; background: #111; margin: 4px 0 6px; }
+.t-block { margin-bottom: 6px; }
+
+.t-heading {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 0.5px solid #999;
+  padding-bottom: 1px;
+  margin-bottom: 2px;
+}
+
+.t-text { font-size: 5.5px; line-height: 1.5; color: #222; margin: 0; }
+
+.t-info { text-align: center; width: 100%; }
+.t-info h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.t-info p { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); }
+.t-link { display: inline-block; margin-top: 8px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.t-link:hover { text-decoration: underline; }
+
+.r-subtitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 6px;
+}
+
+.r-pagebreak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.r-pagebreak::before,
+.r-pagebreak::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+@media (hover: none) {
+  .t-sheet { transform: rotateY(-6deg) rotateX(3deg); }
+}

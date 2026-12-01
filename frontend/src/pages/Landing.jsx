@@ -139,6 +139,7 @@ export default function Landing() {
 
       <footer className="f-footer">
         <span>&copy; {new Date().getFullYear()} Fitly</span>
+        <Link to="/privacy">Privacy</Link>
         <span>Made for job seekers</span>
       </footer>
     </>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const CONTACT_EMAIL = 'your-contact-email@example.com'
+const CONTACT_EMAIL = 'fitly.assist@gmail.com'
 
 const page = {
   minHeight: '100vh',

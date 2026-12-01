@@ -16,6 +16,7 @@ export default function Navbar() {
           <a href="/#score">Scoring</a>
           <Link to="/guides">Guides</Link>
           <a href="/#faq">FAQ</a>
+          <Link to="/privacy">Privacy</Link>
         </div>
         <div className="f-nav-right">
           {loggedIn ? (

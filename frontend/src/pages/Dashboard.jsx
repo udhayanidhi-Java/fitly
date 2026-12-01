@@ -110,6 +110,7 @@ export default function Dashboard() {
   const [banner, setBanner] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -159,6 +160,23 @@ export default function Dashboard() {
   function logout() {
     clearSession()
     navigate('/login')
+  }
+
+  async function deleteAccount() {
+    const sure = window.confirm(
+      'Delete your account and ALL your data (resumes, matches, profile, photos)? This cannot be undone.'
+    )
+    if (!sure) return
+    setError('')
+    setDeleting(true)
+    try {
+      await api('/api/me', { method: 'DELETE' })
+      clearSession()
+      navigate('/')
+    } catch (err) {
+      setDeleting(false)
+      handleErr(err)
+    }
   }
 
   function showImage(kind, blob) {
@@ -494,6 +512,20 @@ export default function Dashboard() {
               </div>
             ))
           )}
+        </section>
+
+        <section className="d-card">
+          <div className="d-card-head"><h2>Privacy and data</h2></div>
+          <p className="d-text">
+            You can delete your account and all your data at any time. This cannot be undone.
+            Read our <Link className="d-link" to="/privacy">privacy page</Link>.
+          </p>
+          {errorBox}
+          <div className="d-save-row">
+            <button type="button" className="d-btn" onClick={deleteAccount} disabled={deleting}>
+              {deleting ? 'Deleting...' : 'Delete my account and data'}
+            </button>
+          </div>
         </section>
       </main>
     </div>

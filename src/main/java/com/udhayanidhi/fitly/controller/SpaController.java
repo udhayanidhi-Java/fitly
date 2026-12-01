@@ -13,7 +13,8 @@ public class SpaController {
         "/guides",
         "/guides/{slug}",
         "/templates",
-        "/templates/{id}"
+        "/templates/{id}",
+        "/privacy"
     })
     public String forwardToReact() {
         return "forward:/index.html";

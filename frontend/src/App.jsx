@@ -8,6 +8,7 @@ import Guides from './pages/Guides'
 import GuideArticle from './pages/GuideArticle'
 import Templates from './pages/Templates'
 import TemplateView from './pages/TemplateView'
+import Privacy from './pages/Privacy'
 
 function Protected({ children }) {
   return getToken() ? children : <Navigate to="/login" replace />
@@ -24,6 +25,7 @@ export default function App() {
       <Route path="/guides/:slug" element={<GuideArticle />} />
       <Route path="/templates" element={<Templates />} />
       <Route path="/templates/:id" element={<TemplateView />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

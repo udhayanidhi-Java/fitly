@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "resumes")
+@Table(name = "resumes", indexes = {
+    @Index(name = "idx_resumes_user_uploaded", columnList = "user_id, uploadedAt")
+})
 public class Resume {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
